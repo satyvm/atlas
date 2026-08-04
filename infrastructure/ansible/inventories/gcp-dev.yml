@@ -1,0 +1,15 @@
+plugin: google.cloud.gcp_compute
+projects:
+  - "{{ lookup('env', 'GCP_PROJECT') }}"
+auth_kind: application
+hostnames:
+  - name
+filters:
+  - labels.atlas_environment = dev
+compose:
+  ansible_host: networkInterfaces[0].accessConfigs[0].natIP | default(networkInterfaces[0].networkIP)
+groups:
+  docker_hosts: "'docker-host' in (labels.atlas_role | default(''))"
+keyed_groups:
+  - key: labels.atlas_role | default('unclassified')
+    prefix: atlas_role

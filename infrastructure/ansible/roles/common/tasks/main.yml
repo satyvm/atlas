@@ -1,0 +1,79 @@
+---
+- name: Assert a supported Debian-family host
+  ansible.builtin.assert:
+    that: ansible_os_family == "Debian"
+    fail_msg: "Atlas common currently supports Debian and Ubuntu hosts."
+
+- name: Install baseline packages
+  ansible.builtin.apt:
+    name: "{{ common_packages }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Configure the system timezone
+  community.general.timezone:
+    name: "{{ atlas_timezone }}"
+
+- name: Enable time synchronization
+  ansible.builtin.service:
+    name: chrony
+    state: started
+    enabled: true
+
+- name: Harden SSH daemon settings
+  ansible.builtin.copy:
+    dest: /etc/ssh/sshd_config.d/60-atlas-hardening.conf
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      PasswordAuthentication no
+      PermitRootLogin no
+      KbdInteractiveAuthentication no
+      X11Forwarding no
+      AllowTcpForwarding no
+      MaxAuthTries 3
+      ClientAliveInterval 300
+      ClientAliveCountMax 2
+  notify: Restart ssh
+
+- name: Set the default inbound firewall policy
+  community.general.ufw:
+    direction: incoming
+    policy: deny
+
+- name: Allow SSH through the host firewall
+  community.general.ufw:
+    rule: allow
+    port: "{{ ssh_port }}"
+    proto: tcp
+
+- name: Enable the host firewall
+  community.general.ufw:
+    state: enabled
+
+- name: Install Atlas log rotation policy
+  ansible.builtin.copy:
+    dest: /etc/logrotate.d/atlas
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      /var/log/atlas/*.log {
+          daily
+          rotate 14
+          compress
+          delaycompress
+          missingok
+          notifempty
+          copytruncate
+      }
+
+- name: Create Atlas log directory
+  ansible.builtin.file:
+    path: /var/log/atlas
+    state: directory
+    owner: root
+    group: adm
+    mode: "0750"

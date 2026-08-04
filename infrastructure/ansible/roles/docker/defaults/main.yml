@@ -1,0 +1,5 @@
+---
+docker_users:
+  - deploy
+docker_log_max_size: 10m
+docker_log_max_files: "3"

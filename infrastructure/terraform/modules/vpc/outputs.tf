@@ -1,0 +1,9 @@
+output "network_id" { value = google_compute_network.this.id }
+output "network_name" { value = google_compute_network.this.name }
+output "subnet_id" { value = google_compute_subnetwork.gke.id }
+output "subnet_name" { value = google_compute_subnetwork.gke.name }
+output "subnet_cidr" { value = google_compute_subnetwork.gke.ip_cidr_range }
+output "pods_range_name" { value = google_compute_subnetwork.gke.secondary_ip_range[0].range_name }
+output "services_range_name" { value = google_compute_subnetwork.gke.secondary_ip_range[1].range_name }
+output "redis_range_name" { value = google_compute_global_address.redis.name }
+output "private_service_connection" { value = google_service_networking_connection.private_services.id }

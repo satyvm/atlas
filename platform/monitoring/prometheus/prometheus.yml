@@ -1,0 +1,21 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    cluster: "local"
+    environment: "dev"
+
+scrape_configs:
+  - job_name: "orders-api"
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["orders-api:8080"]
+        labels:
+          service: "orders-api"
+
+  - job_name: "worker"
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["worker:8081"]
+        labels:
+          service: "worker"

@@ -1,0 +1,40 @@
+---
+- name: Install Nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: true
+
+- name: Configure Atlas reverse proxy
+  ansible.builtin.template:
+    src: atlas.conf.j2
+    dest: /etc/nginx/sites-available/atlas.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Reload nginx
+
+- name: Enable Atlas reverse proxy
+  ansible.builtin.file:
+    src: /etc/nginx/sites-available/atlas.conf
+    dest: /etc/nginx/sites-enabled/atlas.conf
+    state: link
+  notify: Reload nginx
+
+- name: Remove the default Nginx site
+  ansible.builtin.file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify: Reload nginx
+
+- name: Allow HTTP through the host firewall
+  community.general.ufw:
+    rule: allow
+    port: "80"
+    proto: tcp
+
+- name: Enable and start Nginx
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true

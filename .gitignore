@@ -1,0 +1,39 @@
+# Environment
+.env
+*.env.local
+
+# Build artifacts
+applications/orders-api/server
+applications/orders-api/coverage.out
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+dist/
+.ruff_cache/
+.venv/
+venv/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfplan
+*.tfvars
+!*.tfvars.example
+infrastructure/terraform/tfplan
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Kubernetes
+kubeconfig
+.kube/

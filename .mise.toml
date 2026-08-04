@@ -1,0 +1,46 @@
+# Atlas Platform — Local Development Tool Versions
+# Install: `mise install`
+# Docs: https://mise.jdx.dev/
+
+[tools]
+go = "1.26.5"
+python = "3.12"
+node = "22"                  # Required for Backstage (Phase 8)
+terraform = "1.9.8"
+kubectl = "1.31"
+helm = "3.16"
+kustomize = "5.5"
+argocd = "2.13"
+k9s = "0.32"
+trivy = "0.72.0"
+golangci-lint = "2.12.2"
+shellcheck = "0.10"
+hadolint = "2.14.0"
+
+[env]
+ATLAS_PROJECT = "atlas-platform"
+KUBECONFIG = "{{config_root}}/.kube/config"
+
+[tasks.lint]
+description = "Run all linters"
+run = "make lint"
+
+[tasks.test]
+description = "Run all unit tests"
+run = "make test"
+
+[tasks.build]
+description = "Build all Docker images"
+run = "make build"
+
+[tasks.up]
+description = "Start local development environment"
+run = "make up"
+
+[tasks.down]
+description = "Stop local development environment"
+run = "make down"
+
+[tasks.scan]
+description = "Trivy scan all images"
+run = "make scan"

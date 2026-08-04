@@ -1,0 +1,12 @@
+project_id  = "your-gcp-project-id"
+region      = "us-central1"
+environment = "dev"
+domain      = "atlas.yourdomain.com"
+github_repo = "yourusername/atlas"
+
+# Add the public egress CIDRs used by operators and CI. An empty list leaves the
+# public control-plane endpoint inaccessible until this is configured.
+master_authorized_networks = [
+  # Documentation-only address: replace it before planning or applying.
+  { cidr_block = "203.0.113.10/32", display_name = "operator-replace-me" },
+]

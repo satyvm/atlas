@@ -1,0 +1,19 @@
+---
+- name: Download the Google Cloud Ops Agent repository installer
+  ansible.builtin.get_url:
+    url: https://dl.google.com/cloudagents/add-google-cloud-ops-agent-repo.sh
+    dest: "{{ google_cloud_ops_agent_repo_script }}"
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Configure the Cloud Ops Agent repository
+  ansible.builtin.command:
+    cmd: "{{ google_cloud_ops_agent_repo_script }} --also-install"
+    creates: /opt/stackdriver/ops_agent/bin/google_cloud_ops_agent_engine
+
+- name: Enable and start the Cloud Ops Agent
+  ansible.builtin.service:
+    name: google-cloud-ops-agent
+    state: started
+    enabled: true

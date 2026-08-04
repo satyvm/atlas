@@ -1,0 +1,10 @@
+---
+- name: Configure Atlas Docker hosts
+  hosts: docker_hosts
+  become: true
+  gather_facts: true
+  roles:
+    - role: common
+    - role: monitoring-agent
+    - role: docker
+    - role: nginx

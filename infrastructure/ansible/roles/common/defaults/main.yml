@@ -1,0 +1,13 @@
+---
+common_packages:
+  - ca-certificates
+  - curl
+  - htop
+  - jq
+  - logrotate
+  - net-tools
+  - chrony
+  - ufw
+
+ssh_port: 22
+atlas_timezone: Etc/UTC
