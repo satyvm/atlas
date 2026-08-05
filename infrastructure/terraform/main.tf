@@ -112,6 +112,7 @@ module "gke" {
 
   project_id                 = var.project_id
   region                     = var.region
+  node_locations             = var.gke_node_locations
   name                       = "atlas-cluster"
   network_id                 = module.vpc.network_id
   subnet_id                  = module.vpc.subnet_id

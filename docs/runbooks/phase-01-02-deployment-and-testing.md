@@ -338,12 +338,19 @@ environment = "dev"
 domain      = "atlas.example.com"
 github_repo = "your-github-user/atlas"
 
+gke_node_locations = [
+  "us-central1-a",
+  "us-central1-b",
+]
+
 master_authorized_networks = [
   { cidr_block = "YOUR.PUBLIC.EGRESS.IP/32", display_name = "operator" },
 ]
 ```
 
 `terraform.tfvars`, generated plans, `.terraform`, and state files are ignored by Git. The example and `.terraform.lock.hcl` remain commit-worthy.
+
+Every `gke_node_locations` value must be a zone in `region`. The list controls the temporary GKE bootstrap pool as well as the managed primary pool; the example deliberately uses `us-central1-a` and `us-central1-b` to avoid the prior capacity stockout in `us-central1-c`.
 
 GitHub-hosted runner addresses are broad and can change. Workload Identity Federation authenticates the runner but does not bypass GKE's network allowlist. A future CI deployment needs a deliberately designed network path such as a runner with controlled egress, a self-hosted runner in the VPC, or a revised control-plane endpoint strategy.
 
@@ -627,6 +634,7 @@ That bucket deletion cannot be undone. Google documents the recursive, all-versi
 | Terraform cannot authenticate | Run both `gcloud auth login` and `gcloud auth application-default login`, then verify the selected project. |
 | State backend returns an immediate `403` after IAM changes | Verify bucket IAM and retry after propagation; do not switch to local state. |
 | Terraform rejects the GKE module before planning | Replace the example CIDR and provide at least one real `master_authorized_networks` entry. |
+| GKE create reports `GCE_STOCKOUT` or Terraform times out | Check the live cluster and Terraform state before retrying. Do not reuse the failed plan; create and review a new plan that places bootstrap and primary nodes only in the configured `gke_node_locations`. |
 | `kubectl` cannot reach the control plane | Confirm current context, plugin installation, selected project/region, and current egress CIDR. |
 | `kubectl` can reach GKE but no Atlas app exists | Expected after Phase 2; implement and apply Phase 3 manifests. |
 | Cloud SQL/Redis cannot be reached from the laptop | Expected for private addresses; test from GKE or another source in the VPC. |

@@ -8,6 +8,7 @@ python = "3.12"
 node = "22"                  # Required for Backstage (Phase 8)
 terraform = "1.9.8"
 kubectl = "1.31"
+kubectx = "latest"
 helm = "3.16"
 kustomize = "5.5"
 argocd = "2.13"

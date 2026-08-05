@@ -1,5 +1,6 @@
 variable "project_id" { type = string }
 variable "region" { type = string }
+variable "node_locations" { type = list(string) }
 variable "name" { type = string }
 variable "network_id" { type = string }
 variable "subnet_id" { type = string }

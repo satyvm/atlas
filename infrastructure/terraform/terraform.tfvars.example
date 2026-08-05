@@ -1,6 +1,11 @@
 project_id  = "your-gcp-project-id"
 region      = "us-central1"
 environment = "dev"
+
+gke_node_locations = [
+  "us-central1-a",
+  "us-central1-b",
+]
 domain      = "atlas.yourdomain.com"
 github_repo = "yourusername/atlas"
 

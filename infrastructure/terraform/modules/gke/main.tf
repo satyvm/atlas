@@ -17,10 +17,11 @@ resource "google_project_iam_member" "node_roles" {
 }
 
 resource "google_container_cluster" "this" {
-  provider = google-beta
-  project  = var.project_id
-  name     = var.name
-  location = var.region
+  provider       = google-beta
+  project        = var.project_id
+  name           = var.name
+  location       = var.region
+  node_locations = var.node_locations
 
   network    = var.network_id
   subnetwork = var.subnet_id
@@ -29,8 +30,13 @@ resource "google_container_cluster" "this" {
   initial_node_count       = 1
   deletion_protection      = false
   networking_mode          = "VPC_NATIVE"
-  datapath_provider        = "ADVANCED_DATAPATH"
   resource_labels          = var.labels
+
+  timeouts {
+    create = "60m"
+    update = "40m"
+    delete = "40m"
+  }
 
   release_channel {
     channel = "REGULAR"
@@ -109,11 +115,12 @@ resource "google_container_cluster" "this" {
 }
 
 resource "google_container_node_pool" "primary" {
-  provider = google-beta
-  project  = var.project_id
-  name     = "${var.name}-primary"
-  location = var.region
-  cluster  = google_container_cluster.this.name
+  provider       = google-beta
+  project        = var.project_id
+  name           = "${var.name}-primary"
+  location       = var.region
+  node_locations = var.node_locations
+  cluster        = google_container_cluster.this.name
 
   initial_node_count = 1
 

@@ -9,6 +9,20 @@ variable "region" {
   default     = "us-central1"
 }
 
+variable "gke_node_locations" {
+  description = "Zones in the GKE region used by bootstrap and primary node pools."
+  type        = list(string)
+
+  validation {
+    condition = (
+      length(var.gke_node_locations) > 0 &&
+      length(distinct(var.gke_node_locations)) == length(var.gke_node_locations) &&
+      alltrue([for zone in var.gke_node_locations : startswith(zone, "${var.region}-")])
+    )
+    error_message = "gke_node_locations must contain unique zones in var.region."
+  }
+}
+
 variable "environment" {
   description = "Deployment environment name."
   type        = string
